@@ -1,6 +1,8 @@
 project:
   type: book
   output-dir: docs
+  resources:
+    - social-preview.jpg
 
 book:
   title: "R para la Ciencia de Datos (2e)"
@@ -10,7 +12,15 @@ book:
     Traducción al español de "R for Data Science" (2ª ed.) de Hadley Wickham,
     Mine Çetinkaya-Rundel y Garrett Grolemund. Aprende a importar, organizar,
     transformar, visualizar y comunicar datos con R y el tidyverse.
-  open-graph: true
+  image: social-preview.jpg
+  image-alt: "Tarjeta verde de R para la Ciencia de Datos (2e), con el título y la descripción en español a la izquierda y la portada ilustrada del libro a la derecha."
+  open-graph:
+    image: social-preview.jpg
+    image-alt: "Tarjeta verde de R para la Ciencia de Datos (2e), con el título y la descripción en español a la izquierda y la portada ilustrada del libro a la derecha."
+  twitter-card:
+    card-style: summary_large_image
+    image: social-preview.jpg
+    image-alt: "Tarjeta verde de R para la Ciencia de Datos (2e), con el título y la descripción en español a la izquierda y la portada ilustrada del libro a la derecha."
 
   page-footer:
     left: |
