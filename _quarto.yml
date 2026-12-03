@@ -105,6 +105,7 @@ execute:
 
 format:
   html:
+    canonical-url: true
     theme:
       - cosmo
       - r4ds.scss
