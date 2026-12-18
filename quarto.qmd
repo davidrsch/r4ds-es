@@ -53,7 +53,7 @@ Contiene tres tipos importantes de contenido:
 
 1.  Un **encabezado YAML** (opcional) rodeado de `---`s.
 2.  **Porciones** de código R rodeadas por ```` ``` ````.
-3.  Texto mezclado con formato de texto simple como `#título` y `_cursiva_`.
+3.  Texto mezclado con formato de texto simple como `# título` y `_cursiva_`.
 
 @fig-diamond-sizes-notebook muestra un documento `.qmd` en RStudio con interfaz de notebook donde el código y la salida están intercalados.
 Puede ejecutar cada fragmento de código haciendo clic en el ícono Ejecutar (parece un botón de reproducción en la parte superior del fragmento), o presionando Cmd/Ctrl + Shift + Enter.
@@ -108,9 +108,9 @@ Esto mostrará el informe en el panel del visor como se muestra en @fig-diamond-
 #| out-width: "90%"
 #| fig-cap: |
 #|   Un documento de Quarto en RStudio con el documento renderizado en el
-#|   panel del View.
+#|   panel Viewer.
 #| fig-alt: |
-#|   RVentana de Studio con un documento Quarto titulado "diamond-sizes.qmd" 
+#|   Ventana de RStudio con un documento Quarto titulado "diamond-sizes.qmd" 
 #|   a la izquierda y el panel Gráfico en la parte inferior derecha. El 
 #|   documento renderizado no muestra nada del código, pero el código es 
 #|   visible en el documento de origen.
@@ -237,10 +237,7 @@ Si lo olvida, puede acceder a una práctica hoja de referencia con *Help \> Mark
 
     a.  Añadir una nota al pie.
     b.  Agregue una regla horizontal.
-
-    <!-- -->
-
-    C.  Agregue una cita en bloque.
+    c.  Agregue una cita en bloque.
 
 3.  Copie y pegue el contenido de `diamond-sizes.qmd` de <https://github.com/hadley/r4ds/tree/main/quarto> en un documento R Quarto local.
     Comprueba que puedes ejecutarlo, luego agrega texto después del polígono de frecuencia que describe sus características más llamativas.
@@ -352,7 +349,7 @@ Cada una de estas opciones de fragmento se agrega al encabezado del fragmento, d
 
 La siguiente tabla resume qué tipos de salida suprime cada opción:
 
-| Opción           | Ejecutar código | Mostrar código | Salida | Gráficas | Mensages | Advertencias |
+| Opción           | Ejecutar código | Mostrar código | Salida | Gráficas | Mensajes | Advertencias |
 |------------------|:---------------:|:--------------:|:------:|:--------:|:--------:|:------------:|
 | `eval: false`    |        X        |                |   X    |    X     |    X     |      X       |
 | `include: false` |                 |       X        |   X    |    X     |    X     |      X       |
@@ -462,7 +459,7 @@ Recomendamos tres de las cinco opciones:
 Si encuentra que tiene que entrecerrar los ojos para leer el texto en su gráfica, necesita modificar `fig-width`.
 Si `fig-width` es más grande que el tamaño de la figura en el documento final, el texto será demasiado pequeño; si `fig-width` es más pequeño, el texto será demasiado grande.
 A menudo necesitarás hacer un poco de experimentación para encontrar la proporción correcta entre el `fig-width` y el ancho final en tu documento.
-Para ilustrar el principio, las siguientes tres gráficas tienen un ancho de figura de 4, 6 y 8 respectivamente:
+Para ilustrar el principio, las siguientes tres gráficas tienen un `fig-width` de 4, 6 y 8 respectivamente:
 
 ```{r}
 #| include: false
@@ -537,7 +534,7 @@ La etiqueta de fragmento se usa para generar el nombre de archivo del gráfico e
     Cambie el tamaño de la imagen y renderice su documento.
     Observe cómo se guarda la imagen en su directorio de trabajo actual.
 
-2.  Edite la etiqueta del fragmento de código en `diamond-sizes.qmd` que genera un gráfico que comience con el sufijo `fig-` y agregue un título a la figura con la opción de fragmento `fig-cap`.
+2.  Edite la etiqueta del fragmento de código en `diamond-sizes.qmd` que genera un gráfico para que comience con el prefijo `fig-` y agregue un título a la figura con la opción de fragmento `fig-cap`.
     Luego, edite el texto sobre el fragmento de código para agregar una referencia cruzada a la figura con Insert \> Cross Reference.
 
 3.  Cambie el tamaño de la figura con las siguientes opciones de fragmento, una a la vez, renderice su documento y describa cómo cambia la figura.
@@ -573,21 +570,21 @@ knitr::kable(mtcars[1:5, ], )
 ```
 
 Lee la documentación de `?knitr::kable` para ver otras formas en las que puedes personalizar la tabla.
-Para una personalización aún más profunda, considere **gt**, **huxtable**, **reactable**, **kableExtra**, **xtable**, **stargazer**, **pander**, \* Paquetes \*tables **y** ascii\*\*.
+Para una personalización aún más profunda, considere los paquetes **gt**, **huxtable**, **reactable**, **kableExtra**, **xtable**, **stargazer**, **pander**, **tables** y **ascii**.
 Cada uno proporciona un conjunto de herramientas para devolver tablas formateadas desde el código R.
 
 ### Ejercicios
 
 1.  Abra `diamond-sizes.qmd` en el editor visual, inserte un fragmento de código y agregue una tabla con `knitr::kable()` que muestre las primeras 5 filas del data frame `diamonds`.
 2.  Muestre la misma tabla con `gt::gt()` en su lugar.
-3.  Agregue una etiqueta de fragmento que comience con el sufijo `tbl-` y agregue un título a la tabla con la opción de fragmento `tbl-cap`. Luego, edite el texto sobre el fragmento de código para agregar una referencia cruzada a la tabla con Insert \> Cross Reference.
+3.  Agregue una etiqueta de fragmento que comience con el prefijo `tbl-` y agregue un título a la tabla con la opción de fragmento `tbl-cap`. Luego, edite el texto sobre el fragmento de código para agregar una referencia cruzada a la tabla con Insert \> Cross Reference.
 
 ## Almacenamiento en caché {#sec-caching}
 
 Normalmente, cada renderizado de un documento comienza desde cero.
 Esto es excelente para la reproducibilidad, porque garantiza que haya capturado todos los cálculos importantes en el código.
 Sin embargo, puede ser doloroso si tiene algunos cálculos que toman mucho tiempo.
-La solucion es `cache: true`.
+La solución es `cache: true`.
 
 Puede habilitar el caché de Knitr a nivel de documento para almacenar en caché los resultados de todos los cálculos en un documento usando las opciones estándar de YAML:
 
@@ -619,7 +616,7 @@ Por ejemplo, aquí el fragmento `processed_data` depende del fragmento `raw-data
 #| label: raw-data
 #| cache: true
 
-rawdata <- readr::read_csv("a_very_large_file.csv")
+rawdata <- readr::read_csv("un_archivo_muy_grande.csv")
 ```
 ````
 
@@ -662,7 +659,7 @@ Entonces puedes escribir:
 ```{{r}}
 #| label: raw-data
 #| cache: true
-#| cache.extra: !expr file.mtime("a_very_large_file.csv")
+#| cache.extra: !expr file.mtime("un_archivo_muy_grande.csv")
 
 rawdata <- readr::read_csv("un_archivo_muy_grande.csv")
 ```

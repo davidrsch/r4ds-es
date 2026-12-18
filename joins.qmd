@@ -288,7 +288,7 @@ Es por eso que este tipo de unión a menudo se denomina **equi-unión**.
 Aprenderá acerca de las uniones no equitativas en @sec-non-equi-joins.
 
 En segundo lugar, es cómo especifica diferentes claves de combinación en cada tabla.
-Por ejemplo, hay dos formas de unirs las tablas `flight2` y `airports`: ya sea por `dest` o `origin`:
+Por ejemplo, hay dos formas de unir las tablas `flight2` y `airports`: ya sea por `dest` o `origin`:
 
 ```{r}
 flights2 |> 
@@ -624,7 +624,7 @@ df2 <- tibble(key = c(1, 2, 2), val_y = c("y1", "y2", "y3"))
 ```
 
 Mientras que la primera fila en `df1` solo coincide con una fila en `df2`, la segunda y la tercera fila coinciden con dos filas.
-Esto a veces se denomina unión `de muchos a muchos` y hará que dplyr emita una advertencia:
+Esto a veces se denomina unión de muchos a muchos (`many-to-many`) y hará que dplyr emita una advertencia:
 
 ```{r}
 df1 |> 

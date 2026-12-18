@@ -104,7 +104,7 @@ ggplot(df, aes(x, y)) +
 
 ### Ejercicios
 
-1.  Cree un gráfico en los datos de economía de combustible con etiquetas personalizadas de `título`, `subtítulo`, `título`, `x`, `y` y `color`.
+1.  Cree un gráfico en los datos de economía de combustible con etiquetas personalizadas de `title`, `subtitle`, `caption`, `x`, `y` y `color`.
 
 2.  Vuelva a crear la siguiente gráfica usando los datos de economía de combustible.
     Tenga en cuenta que tanto los colores como las formas de los puntos varían según el tipo de transmisión.
@@ -178,6 +178,8 @@ ggplot(mpg, aes(x = displ, y = hwy, color = drv)) +
 ```
 
 Tenga en cuenta el uso de `hjust` (justificación horizontal) y `vjust` (justificación vertical) para controlar la alineación de la etiqueta.
+
+Sin embargo, el gráfico anotado que hicimos arriba es difícil de leer porque las etiquetas se superponen entre sí y con los puntos.
 Podemos usar la función `geom_label_repel()` del paquete ggrepel para solucionar ambos problemas.
 Este útil paquete ajustará automáticamente las etiquetas para que no se superpongan:
 
@@ -325,26 +327,26 @@ ggplot(mpg, aes(x = displ, y = hwy)) +
 
 Tenga en cuenta el esquema de nombres para las escalas: `scale_` seguido del nombre de la estética, luego `_`, luego el nombre de la escala.
 Las escalas predeterminadas se nombran según el tipo de variable con la que se alinean: continuous, discrete, datetime, o date.
-`scale_x_continuous()` coloca los valores numéricos de `displ` en una recta numérica continua en el eje x, `scale_color_discrete()` elige colores para cada una de las `clases` de automóviles, etc.
+`scale_x_continuous()` coloca los valores numéricos de `displ` en una recta numérica continua en el eje x, `scale_color_discrete()` elige colores para cada una de las clases (`class`) de automóviles, etc.
 Hay muchas escalas no predeterminadas que aprenderá a continuación.
 
 Las escalas predeterminadas se eligieron cuidadosamente para hacer un buen trabajo con una amplia gama de entradas.
 Sin embargo, es posible que desee anular los valores predeterminados por dos razones:
 
 -   Es posible que desee modificar algunos de los parámetros de la escala predeterminada.
-    Esto le permite hacer cosas como cambiar las pausas en los ejes o las etiquetas de las teclas en la leyenda.
+    Esto le permite hacer cosas como cambiar las pausas en los ejes o las etiquetas de las claves en la leyenda.
 
 -   Es posible que desee reemplazar la escala por completo y usar un algoritmo completamente diferente.
     A menudo, puede hacerlo mejor que el predeterminado porque sabe más sobre los datos.
 
-### Marcas de eje y teclas de leyenda
+### Marcas de eje y claves de leyenda
 
 En conjunto, los ejes y las leyendas se denominan **guías**.
 Los ejes se utilizan para la estética x e y; las leyendas se usan para todo lo demás.
 
-Hay dos argumentos principales que afectan la apariencia de las marcas en los ejes y las teclas en la leyenda: `breaks` y `labels`.
-Con `breaks` controla la posición de los ticks o los valores asociados con las teclas.
-Con `labels` controla la etiqueta de texto asociada con cada marca/tecla.
+Hay dos argumentos principales que afectan la apariencia de las marcas en los ejes y las claves en la leyenda: `breaks` y `labels`.
+Con `breaks` controla la posición de las marcas o los valores asociados con las claves.
+Con `labels` controla la etiqueta de texto asociada con cada marca/clave.
 El uso más común de `breaks` es anular la opción predeterminada:
 
 ```{r}
@@ -519,7 +521,7 @@ Por ejemplo, es más fácil ver la relación precisa entre quilate,`carat`, y pr
 #|   los rectángulos que representan cada contenedor en función del número de puntos que
 #|   hay en ese contenedor. En el gráfico de la derecha, los valores de precio y quilates
 #|   son los resultantes de aplicar una transformación logarítmica y las etiquetas de
-#|   los ejes muestran los valores de los logarítmos.
+#|   los ejes muestran los valores de los logaritmos.
 
 # Izquierda
 ggplot(diamonds, aes(x = carat, y = price)) +
@@ -773,7 +775,7 @@ ggplot(compact, aes(x = displ, y = hwy, color = drv)) +
   geom_point()
 ```
 
-Una forma de superar este problema es compartir escalas en varias gráficas, entrenando las escalas con los "límites" de los datos completos.
+Una forma de superar este problema es compartir escalas en varias gráficas, entrenando las escalas con los límites (`limits`) de los datos completos.
 
 ```{r}
 #| layout-ncol: 2

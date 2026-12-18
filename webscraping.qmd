@@ -59,9 +59,7 @@ Si observa detenidamente, encontrará que muchos sitios web incluyen un enlace d
 Estas páginas tienden a ser una apropiación legal de tierras donde las empresas hacen reclamos muy amplios.
 Es educado respetar estos términos de servicio siempre que sea posible, pero tome cualquier reclamo con pinzas.
 
-Los tribunales de EE.
-UU.
-generalmente han determinado que simplemente poner los términos de servicio en el pie de página del sitio web no es suficiente para que usted esté sujeto a ellos, por ejemplo, \[HiQ Labs v. LinkedIn\] (https://en.wikipedia.org/ wiki/HiQ_Labs_v.\_LinkedIn).
+Los tribunales de EE. UU. generalmente han determinado que simplemente poner los términos de servicio en el pie de página del sitio web no es suficiente para que usted esté sujeto a ellos, por ejemplo, [HiQ Labs v. LinkedIn](https://en.wikipedia.org/wiki/HiQ_Labs_v._LinkedIn).
 En general, para estar sujeto a los términos del servicio, debe haber realizado alguna acción explícita, como crear una cuenta o marcar una casilla.
 Por eso es importante si los datos son **públicos** o no; si no necesita una cuenta para acceder a ellos, es poco probable que esté sujeto a los términos del servicio.
 Tenga en cuenta, sin embargo, que la situación es bastante diferente en Europa, donde los tribunales han determinado que los términos de servicio son exigibles incluso si no los acepta explícitamente.
@@ -74,13 +72,12 @@ Por ejemplo, en 2016, un grupo de investigadores recopiló información de perfi
 Si bien los investigadores sintieron que esto no tenía nada de malo ya que los datos ya eran públicos, este trabajo fue ampliamente condenado debido a preocupaciones éticas sobre la identificabilidad de los usuarios cuya información se publicó en el conjunto de datos.
 Si su trabajo consiste en recopilar información de identificación personal, le recomendamos leer sobre el estudio OkCupid[^webscraping-3], así como estudios similares con ética de investigación cuestionable que involucran la adquisición y divulgación de información de identificación personal.
 
-[^webscraping-3]: Un ejemplo de un artículo sobre el estudio OkCupid fue publicado por el <https://www.wired.com/2016/05/okcupid-study-reveals-perils-big-data-science>.
+[^webscraping-3]: Un ejemplo de un artículo sobre el estudio OkCupid fue publicado por Wired, <https://www.wired.com/2016/05/okcupid-study-reveals-perils-big-data-science>.
 
 ### Derechos de autor
 
 Finalmente, también debe preocuparse por la ley de derechos de autor.
-La ley de derechos de autor es complicada, pero vale la pena echar un vistazo a la \[ley de EE.
-UU.\] (https://www.law.cornell.edu/uscode/text/17/102) que describe exactamente lo que está protegido: "\[... \] obras originales de autoría fijadas en cualquier medio tangible de expresión, \[...\]".
+La ley de derechos de autor es complicada, pero vale la pena echar un vistazo a la [ley de EE. UU.](https://www.law.cornell.edu/uscode/text/17/102) que describe exactamente lo que está protegido: "\[...\] obras originales de autoría fijadas en cualquier medio tangible de expresión, \[...\]".
 Luego pasa a describir categorías específicas que aplica, como obras literarias, obras musicales, películas y más.
 Los datos están notablemente ausentes de la protección de los derechos de autor.
 Esto significa que mientras limite su extracción a datos, la protección de derechos de autor no se aplica.
@@ -91,7 +88,7 @@ UU., las listas de ingredientes y las instrucciones no tienen derechos de autor,
 Pero si esa lista de recetas va acompañada de un contenido literario novedoso sustancial, eso tiene derechos de autor.
 Por eso, cuando buscas una receta en Internet, siempre hay mucho contenido de antemano.
 
-Si necesita extraer contenido original (como texto o imágenes), aún puede estar protegido por la \[doctrina de uso justo\] (https://en.wikipedia.org/wiki/Fair_use).
+Si necesita extraer contenido original (como texto o imágenes), aún puede estar protegido por la [doctrina de uso justo](https://en.wikipedia.org/wiki/Fair_use).
 El uso justo no es una regla estricta y rápida, pero sopesa una serie de factores.
 Es más probable que se aplique si está recopilando los datos con fines de investigación o no comerciales y si limita lo que extrae a solo lo que necesita.
 
@@ -112,7 +109,9 @@ HTML significa **H**yper**T**ext **M**arkup **L**idioma y se parece a esto:
 </body>
 ```
 
-HTML tiene una estructura jerárquica formada por **elementos** que consisten en una etiqueta de inicio (por ejemplo, `<etiqueta>`), **atributos** opcionales (`id='primero'`), una etiqueta final[^webscraping-5] (como `</etiqueta>`) y **contenido** (todo lo que se encuentra entre la etiqueta de inicio y final).
+HTML tiene una estructura jerárquica formada por **elementos** que consisten en una etiqueta de inicio (por ejemplo, `<etiqueta>`), **atributos** opcionales (`id='primero'`), una etiqueta final[^webscraping-4] (como `</etiqueta>`) y **contenido** (todo lo que se encuentra entre la etiqueta de inicio y final).
+
+[^webscraping-4]: Algunas etiquetas (incluidas `<p>` y `<li>`) no requieren etiquetas finales, pero creemos que es mejor incluirlas porque hace que sea un poco más fácil ver la estructura del HTML.
 
 Dado que `<` y `>` se utilizan para las etiquetas de inicio y finalización, no puede escribirlas directamente.
 En su lugar, debe utilizar los **escapes** de HTML `&gt;` (mayor que) y `&lt;` (menor que).
@@ -159,9 +158,9 @@ Los atributos también se utilizan para registrar el destino de los enlaces (el 
 
 Para comenzar a extraer, necesitará la URL de la página que desea, que generalmente puede copiar desde su navegador web.
 Luego deberá leer el HTML de esa página en R con `read_html()`.
-Esto devuelve un objeto `xml_document`[^webscraping-4] que luego manipularás usando las funciones rvest:
+Esto devuelve un objeto `xml_document`[^webscraping-5] que luego manipularás usando las funciones rvest:
 
-[^webscraping-4]: Esta clase viene del paquete [xml2](https://xml2.r-lib.org).
+[^webscraping-5]: Esta clase viene del paquete [xml2](https://xml2.r-lib.org).
     xml2 es un paquete de bajo nivel en el que se basa rvest.
 
 ```{r}
@@ -284,9 +283,9 @@ Ahora que ha seleccionado los elementos de interés, deberá extraer los datos, 
 
 ### Texto y atributos
 
-`html_text2()`[^webscraping-5] extrae el contenido de texto sin formato de un elemento HTML:
+`html_text2()`[^webscraping-6] extrae el contenido de texto sin formato de un elemento HTML:
 
-[^webscraping-5]: rvest también proporciona `html_text()` pero casi siempre debe usar `html_text2()` ya que hace un mejor trabajo al convertir HTML anidado en texto.
+[^webscraping-6]: rvest también proporciona `html_text()` pero casi siempre debe usar `html_text2()` ya que hace un mejor trabajo al convertir HTML anidado en texto.
 
 ```{r}
 characters |> 
@@ -371,7 +370,7 @@ Si SelectorGadget o Chrome DevTools han generado un selector de CSS que no compr
 Si te encuentras haciendo esto mucho, es posible que desees obtener más información sobre los selectores de CSS en general.
 Recomendamos comenzar con el divertido tutorial [CSS Dinner](https://flukeout.github.io/) y luego consultar los [documentos web de MDN](https://developer.mozilla.org/es/docs/Web/CSS/CSS_Selectors).
 
-## Poniendolo todo junto
+## Poniéndolo todo junto
 
 Pongamos todo esto junto para extraer datos de algunos sitios web.
 Existe cierto riesgo de que estos ejemplos ya no funcionen cuando los ejecute; ese es el desafío fundamental del web scraping; si la estructura del sitio cambia, entonces tendrá que cambiar su código de raspado.
@@ -400,7 +399,7 @@ Debería poder ver que cada película tiene una estructura compartida que se ve 
 ```
 
 Nuestro objetivo es convertir estos datos en un marco de datos de 7 filas con las variables `title`, `year`, `director` e `intro`.
-Comenzaremos leyendo el HTML y extrayendo todos los elementos `<sectionn>`:
+Comenzaremos leyendo el HTML y extrayendo todos los elementos `<section>`:
 
 ```{r}
 url <- "https://rvest.tidyverse.org/articles/starwars.html"
@@ -540,7 +539,7 @@ Actualmente, esto no funciona con rvest, porque rvest descarga el HTML sin forma
 
 Todavía es posible raspar este tipo de sitios, pero rvest necesita usar un proceso más costoso: simular completamente el navegador web, incluida la ejecución de todo javascript.
 Esta funcionalidad no está disponible en el momento de escribir este artículo, pero es algo en lo que estamos trabajando activamente y podría estar disponible para cuando lea esto.
-Utiliza el \[paquete chromote\] (https://rstudio.github.io/chromote/index.html) que en realidad ejecuta el navegador Chrome en segundo plano y le brinda herramientas adicionales para interactuar con el sitio, como un texto de escritura humano y haciendo clic en los botones.
+Utiliza el [paquete chromote](https://rstudio.github.io/chromote/index.html) que en realidad ejecuta el navegador Chrome en segundo plano y le brinda herramientas adicionales para interactuar con el sitio, como un texto de escritura humano y haciendo clic en los botones.
 Consulte el [sitio web de rvest](http://rvest.tidyverse.org/) para obtener más detalles.
 
 ## Resumen

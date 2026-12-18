@@ -34,7 +34,7 @@ library(babynames)
 A lo largo de este capítulo, usaremos una combinación de ejemplos en línea muy simples para que pueda obtener la idea básica, los datos de nombres de bebés y tres vectores de caracteres de stringr:
 
 -   `fruit` contiene los nombres de 80 frutas.
--   `words` contiene 980 palabras comunes del ideoma inglés.
+-   `words` contiene 980 palabras comunes del idioma inglés.
 -   `sentences` contiene 720 oraciones cortas.
 
 ## Conceptos básicos de patrones {#sec-reg-basics}
@@ -486,9 +486,9 @@ sentences |>
 ```
 
 Si desea extraer las coincidencias para cada grupo, puede usar `str_match()`.
-Pero `str_match()` devuelve una matriz, por lo que no es particularmente fácil trabajar con [^regexps-8]:
+Pero `str_match()` devuelve una matriz, por lo que no es particularmente fácil trabajar con ella[^regexps-8]:
 
-[^regexps-8]: `comments = TRUE` es particularmente efectivo en combinación con una cadena sin procesar, como la que usamos aquí.
+[^regexps-8]: ¡Principalmente porque nunca hablamos de matrices en este libro!
 
 ```{r}
 sentences |> 
@@ -537,8 +537,8 @@ str_match(x, "gr(?:e|a)y")
 4.  Cree 11 expresiones regulares que coincidan con la ortografía británica o estadounidense para cada una de las siguientes palabras: airplane/aeroplane, aluminum/aluminium, analog/analogue, ass/arse, center/centre, defense/defence, donut/doughnut, gray/grey, modeling/modelling, skeptic/sceptic, summarize/summarise.
     ¡Intenta hacer la expresión regular más corta posible!
 
-5.  Cambia la primera y la última letra en `palabras`.
-    ¿Cuáles de esas cadenas siguen siendo `palabras`?
+5.  Cambia la primera y la última letra en `words`.
+    ¿Cuáles de esas cadenas siguen siendo `words`?
 
 6.  Describa con palabras con qué coinciden estas expresiones regulares: (lea atentamente para ver si cada entrada es una expresión regular o una cadena que define una expresión regular).
 
@@ -588,7 +588,7 @@ Si está trabajando mucho con cadenas multilínea (es decir, cadenas que contien
     str_view(x, regex("^Line", multiline = TRUE))
     ```
 
-Finalmente, si está escribiendo una expresión regular complicada y le preocupa no entenderla en el futuro, puede probar `comentarios = TRUE`.
+Finalmente, si está escribiendo una expresión regular complicada y le preocupa no entenderla en el futuro, puede probar `comments = TRUE`.
 Ajusta el lenguaje de patrones para ignorar los espacios y las líneas nuevas, así como todo lo que se encuentra después de `#`.
 Esto le permite usar comentarios y espacios en blanco para hacer que las expresiones regulares complejas sean más comprensibles[^regexps-9], como en el siguiente ejemplo:
 
@@ -598,9 +598,9 @@ Esto le permite usar comentarios y espacios en blanco para hacer que las expresi
 phone <- regex(
   r"(
     \(?     # paréntesis de apertura opcionales
-    (\d{3}) # área de codigo
+    (\d{3}) # código de área
     [)\-]?  # paréntesis o guión de cierre opcionales
-    \ ?     # spacio opcional
+    \ ?     # espacio opcional
     (\d{3}) # otros tres números
     [\ -]?  # espacio o guión opcional
     (\d{4}) # cuatro números más
@@ -746,7 +746,7 @@ En general, si te quedas atascado tratando de crear una única expresión regula
 
 ### Crear un patrón con código
 
-¿Qué pasaría si quisiéramos encontrar todas las 'oraciones' que mencionan un color?
+¿Qué pasaría si quisiéramos encontrar todas las oraciones (`sentences`) que mencionan un color?
 La idea básica es simple: simplemente combinamos alternancia con límites de palabras.
 
 ```{r}
@@ -797,9 +797,9 @@ Pero, en general, siempre que cree patrones a partir de cadenas existentes, es a
 
 1.  Para cada uno de los siguientes desafíos, intente resolverlos usando una sola expresión regular y una combinación de múltiples llamadas `str_detect()`.
 
-    a.  Encuentra todas las `palabras` que comienzan o terminan con `x`.
-    b.  Encuentra todas las `palabras` que comienzan con una vocal y terminan con una consonante.
-    c.  ¿Hay alguna `palabra` que contenga al menos una de cada vocal diferente?
+    a.  Encuentra todas las palabras (`words`) que comienzan o terminan con `x`.
+    b.  Encuentra todas las palabras (`words`) que comienzan con una vocal y terminan con una consonante.
+    c.  ¿Hay alguna palabra (`words`) que contenga al menos una de cada vocal diferente?
 
 2.  ¿Construye patrones para encontrar evidencia a favor y en contra de la regla "i antes de e excepto después de c"?
 
@@ -823,7 +823,7 @@ Hay otros tres lugares particularmente útiles en los que es posible que desee u
 -   `matches(pattern)` seleccionará todas las variables cuyo nombre coincida con el patrón proporcionado.
     Es una función "tidyselect" que puede usar en cualquier lugar en cualquier función tidyverse que seleccione variables (p.ej., `select()`, `rename_with()` y `across()`).
 
--   `pivot_longer()'s` `names_pattern` aargumento toma un vector de expresiones regulares, al igual que `separate_wider_regex()`.
+-   El argumento `names_pattern` de `pivot_longer()` toma un vector de expresiones regulares, al igual que `separate_wider_regex()`.
     Es útil cuando se extraen datos de nombres de variables con una estructura compleja.
 
 -   El argumento `delim` en `separate_longer_delim()` y `separate_wider_delim()` generalmente coincide con una cadena fija, pero puede usar `regex()` para que coincida con un patrón.

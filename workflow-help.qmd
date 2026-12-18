@@ -37,7 +37,7 @@ Hay dos partes para crear un reprex:
     Elimina todo lo que no esté directamente relacionado con tu problema.
     Esto generalmente implica crear un objeto de R mucho más pequeño y simple que el que enfrenta en la vida real o incluso usar datos integrados.
 
-¡Eso suena como un monton de trabajo!
+¡Eso suena como un montón de trabajo!
 Y puede ser, pero tiene una gran recompensa:
 
 -   El 80% de las veces, la creación de un excelente reprex revela el origen de su problema.

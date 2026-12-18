@@ -246,7 +246,9 @@ Para entender lo que está pasando, piense en `NA | TRUE` (`NA` o `TRUE`).
 Un valor faltante en un vector lógico significa que el valor podría ser `TRUE` o `FALSE`.
 `TRUE | TRUE` y `FALSE | TRUE` son ambos `TRUE` porque al menos uno de ellos es `TRUE`.
 `NA | TRUE` también debe ser `TRUE` porque `NA` puede ser `TRUE` o `FALSE`.
-Sin embargo `NA | FALSE` es `FALSE` porque `NA` puede ser `TRUE` o `FALSE` Se aplica un razonamiento similar con `NA & FALSE`.
+Sin embargo, `NA | FALSE` es `NA` porque no sabemos si `NA` es `TRUE` o `FALSE`.
+Se aplica un razonamiento similar para `&`, considerando que ambas condiciones deben cumplirse.
+Por lo tanto, `NA & TRUE` es `NA` porque `NA` puede ser `TRUE` o `FALSE`, y `NA & FALSE` es `FALSE` porque al menos una de las condiciones es `FALSE`.
 
 ### Orden de operaciones {#sec-order-operations-boolean}
 
@@ -386,8 +388,10 @@ flights |>
 ```
 
 Esto funciona, pero ¿y si también quisiéramos calcular el retraso promedio de los vuelos que llegaron temprano?
-Tendríamos que realizar un paso de filtro por separado y luego descubrir cómo combinar los dos marcos de datos juntos [^logicals-3].
+Tendríamos que realizar un paso de filtro por separado y luego descubrir cómo combinar los dos marcos de datos juntos[^logicals-3].
 En su lugar, podría usar `[` para realizar un filtrado en línea: `arr_delay[arr_delay > 0]` generará solo los retrasos de llegada positivos.
+
+[^logicals-3]: Cubriremos esto en @sec-joins.
 
 Esto lleva a:
 
@@ -416,10 +420,10 @@ Hay dos herramientas importantes para esto: `if_else()` y `case_when()`.
 
 ### `if_else()`
 
-Si quiere usar un valor cuando una condición es `TRUE` y otro valor cuando es `FALSE`, puede usar `dplyr::if_else()`[^logicals-3].
+Si quiere usar un valor cuando una condición es `TRUE` y otro valor cuando es `FALSE`, puede usar `dplyr::if_else()`[^logicals-4].
 Siempre usarás los tres primeros argumentos de `if_else()`. El primer argumento, `condition`, es un vector lógico, el segundo, `true`, da la salida cuando la condición es verdadera, y el tercero, `false`, da la salida si la condición es falsa.
 
-[^logicals-3]: El `if_else()` de dplyr es muy similar al `ifelse()` de base R.
+[^logicals-4]: El `if_else()` de dplyr es muy similar al `ifelse()` de base R.
     Hay dos ventajas principales de `if_else()` sobre `ifelse()`: puede elegir qué debería pasar con los valores faltantes, y es mucho más probable que `if_else()` le dé un error significativo si sus variables tienen tipos incompatibles.
 
 Comencemos con un ejemplo simple de etiquetar un vector numérico como "+ve" (positivo) o "-ve" (negativo):

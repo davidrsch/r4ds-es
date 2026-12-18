@@ -281,7 +281,7 @@ No es raro obtener conjuntos de datos con cientos o incluso miles de variables. 
       select(year:day)
     ```
 
--   Seleccionar todas las columnas excepto aquellas entre year y day (incluyendolas)
+-   Seleccionar todas las columnas excepto aquellas entre year y day (incluyéndolas)
 
     ```{r}
     #| results: false
@@ -411,7 +411,7 @@ flights |>
   arrange(desc(speed))
 ```
 
-Aunque esta canalización tiene cuatro pasos, es fácil de hojear porque los verbos aparecen al comienzo de cada línea: comience con los datos de `flights`, luego filtra por destino, luego crea la columana `speed` con `mutate`, luego selecciona las columnas deseadas y culmina ordenandolas en orden descendente por la columna `speed`.
+Aunque esta canalización tiene cuatro pasos, es fácil de hojear porque los verbos aparecen al comienzo de cada línea: comience con los datos de `flights`, luego filtra por destino, luego crea la columna `speed` con `mutate`, luego selecciona las columnas deseadas y culmina ordenándolas en orden descendente por la columna `speed`.
 
 ¿Qué pasaría si no tuviéramos la canalización? Podríamos anidar cada llamada de función dentro de la llamada anterior:
 
@@ -773,6 +773,6 @@ Puede encontrar una buena explicación de este problema y cómo superarlo en <ht
 
 ## Resumen
 
-En este capítulo, ha aprendido las herramientas que proporciona dplyr para trabajar con data frames. Las herramientas se agrupan aproximadamente en tres categorías: las que manipulan las filas (como `filter()` y `arrange()`), las que manipulan las columnas (como `select()` y `mutate()`), y las que que manipulan grupos (como `group_by()` y `summarize()`). En este capítulo, nos hemos centrado en estas herramientas de "data frame completo", pero aún no ha aprendido mucho sobre lo que puede hacer con la variable individual. Volveremos a eso en la parte Transformar del libro, donde cada capítulo le brindará herramientas para un tipo específico de variable.
+En este capítulo, ha aprendido las herramientas que proporciona dplyr para trabajar con data frames. Las herramientas se agrupan aproximadamente en tres categorías: las que manipulan las filas (como `filter()` y `arrange()`), las que manipulan las columnas (como `select()` y `mutate()`), y las que manipulan grupos (como `group_by()` y `summarize()`). En este capítulo, nos hemos centrado en estas herramientas de "data frame completo", pero aún no ha aprendido mucho sobre lo que puede hacer con la variable individual. Volveremos a eso en la parte Transformar del libro, donde cada capítulo le brindará herramientas para un tipo específico de variable.
 
 En el próximo capítulo, regresaremos al flujo de trabajo para discutir la importancia del estilo del código, manteniendo su código bien organizado para que usted y otros puedan leerlo y comprenderlo fácilmente.

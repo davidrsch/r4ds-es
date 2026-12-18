@@ -137,6 +137,8 @@ temp.txt
 
 Hay una variedad de problemas aquí: es difícil encontrar qué archivo ejecutar primero, los nombres de los archivos contienen espacios, hay dos archivos con el mismo nombre pero con mayúsculas diferentes (`finalreport` vs. `FinalReport`[^workflow-scripts-1]), y algunos nombres no describen su contenido (`run-first` y `temp`).
 
+[^workflow-scripts-1]: Sin mencionar que está tentando al destino al usar "final" en el nombre 😆 El cómic Piled Higher and Deeper tiene una [divertida tira sobre esto](https://phdcomics.com/comics/archive.php?comicid=1531).
+
 Aquí hay una mejor manera de nombrar y organizar el mismo conjunto de archivos:
 
 ```         
@@ -176,11 +178,11 @@ Con sus scripts de R (y sus archivos de datos), puede recrear el entorno.
 Solo con su entorno, es mucho más difícil recrear sus scripts de R: tendrá que volver a escribir una gran cantidad de código de la memoria (inevitablemente cometiendo errores en el camino) o tendrá que extraer cuidadosamente su historial de R.
 
 Para ayudar a mantener sus scripts de R como la fuente de la verdad para su análisis, le recomendamos que indique a RStudio que no conserve su espacio de trabajo entre sesiones.
-Puede hacer esto ejecutando `usethis::use_blank_slate()`[^workflow-scripts-1] o imitando las opciones que se muestran en @fig-blank-slate. Esto le causará un poco de dolor a corto plazo, porque ahora, cuando reinicie RStudio, ya no recordará el código que ejecutó la última vez ni los objetos que creó o los conjuntos de datos que leyó estarán disponibles para su uso.
+Puede hacer esto ejecutando `usethis::use_blank_slate()`[^workflow-scripts-2] o imitando las opciones que se muestran en @fig-blank-slate. Esto le causará un poco de dolor a corto plazo, porque ahora, cuando reinicie RStudio, ya no recordará el código que ejecutó la última vez ni los objetos que creó o los conjuntos de datos que leyó estarán disponibles para su uso.
 Pero este dolor a corto plazo le ahorra una agonía a largo plazo porque lo obliga a capturar todas los procedimientos importantes en su código.
-No hay nada peor que descubrir tres meses después del hecho de que solo almacenó los resultados de un cálculo importante en su entorno, no el cálculo en sí mismo en su código.
+No hay nada peor que descubrir, tres meses después, que solo almacenó los resultados de un cálculo importante en su entorno, no el cálculo en sí mismo en su código.
 
-[^workflow-scripts-1]: Si no tiene instalado usethis, puede instalarlo con `install.packages("usethis")`.
+[^workflow-scripts-2]: Si no tiene instalado usethis, puede instalarlo con `install.packages("usethis")`.
 
 ```{r}
 #| label: fig-blank-slate
@@ -292,7 +294,7 @@ getwd()
 #> [1] /Users/hadley/Documents/r4ds
 ```
 
-Ahora ingrese los siguientes comandos en el editor de secuencias de comandos y guarde el archivo, llamándolo "diamantes.R".
+Ahora ingrese los siguientes comandos en el editor de secuencias de comandos y guarde el archivo, llamándolo "diamonds.R".
 Luego, cree una nueva carpeta llamada "datos".
 Puede hacerlo haciendo clic en el botón "Nueva carpeta" en el panel Archivos en RStudio.
 Finalmente, ejecute el script completo que guardará un archivo PNG y CSV en el directorio de su proyecto.

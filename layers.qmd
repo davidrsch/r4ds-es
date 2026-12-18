@@ -54,7 +54,7 @@ Entre las variables en `mpg` están:
 3.  `class`: Tipo de coche.
     Una variable categórica.
 
-Comencemos visualizando la relación entre `displ` y `hwy` para varias `clases` de autos.
+Comencemos visualizando la relación entre `displ` y `hwy` para varias clases (`class`) de autos.
 Podemos hacer esto con un diagrama de dispersión donde las variables numéricas se asignan a la estética `x` e `y` y la variable categórica se asigna a una estética como `color` o `shape`.
 
 ```{r}
@@ -92,7 +92,7 @@ Cuando `class` se asigna a `shape`, recibimos dos advertencias:
 Dado que ggplot2 solo usará seis formas a la vez, de manera predeterminada, los grupos adicionales no se trazarán cuando use la aesthetic shape.
 La segunda advertencia está relacionada: hay 62 SUV (todoterrenos) en el conjunto de datos y no están representados.
 
-De manera similar, también podemos mapear la estética `class` a `size` o `alpha`, que controlan el tamaño y la transparencia de los puntos, respectivamente.
+De manera similar, también podemos mapear `class` a las estéticas `size` o `alpha`, que controlan el tamaño y la transparencia de los puntos, respectivamente.
 
 ```{r}
 #| layout-ncol: 2
@@ -159,11 +159,11 @@ Deberá elegir un valor que tenga sentido para esa estética:
 #|   R tiene 26 formas integradas que se identifican con números. Hay 
 #|   algunos duplicados aparentes: por ejemplo, 0, 15 y 22 son todos 
 #|   cuadrados. La diferencia proviene de la interacción de las 
-#|   asthetics `color` y `fill`. Las formas huecas (0--14) tienen un 
+#|   aesthetics `color` y `fill`. Las formas huecas (0--14) tienen un 
 #|   borde determinado por `color`; las formas sólidas (15--20) 
 #|   se rellenan con `color`; las formas rellenas (21--25) tienen un 
 #|   borde de `color` y se rellenan con `fill`. Las formas se 
-#|   organizan para mantener formas similares una al lado de la otra..
+#|   organizan para mantener formas similares una al lado de la otra.
 #| fig-alt: >
 #|   Mapeo entre formas y los números que las representan: 0 - cuadrado
 #|   hueco, 1 - círculo hueco, 2 - triángulo hueco apuntando hacia 
@@ -225,7 +225,7 @@ En la siguiente sección profundizaremos en las geomas.
     ¿Con qué formas trabaja?
     (Pista: usa `?geom_point`)
 
-4.  ¿Qué sucede si asigna una estética a algo que no sea un nombre de variable, como `aes (color = displ < 5)`?
+4.  ¿Qué sucede si asigna una estética a algo que no sea un nombre de variable, como `aes(color = displ < 5)`?
     Tenga en cuenta que también deberá especificar x e y.
 
 ## Objetos geométricos {#sec-geometric-objects}
@@ -239,7 +239,7 @@ En la siguiente sección profundizaremos en las geomas.
 #| fig-width: 3
 #| fig-alt: >
 #|   Hay dos gráficas. El diagrama de la izquierda es un diagrama de 
-#|   dispersión de eficiecia de combustible en carretera frente al 
+#|   dispersión de eficiencia de combustible en carretera frente al 
 #|   tamaño del motor de los automóviles y el gráfico de la derecha
 #|   muestra una curva suave que sigue la trayectoria de la relación
 #|   entre estas variables. También se muestra Un intervalo de confianza 
@@ -381,7 +381,7 @@ ggplot(mpg, aes(x = displ, y = hwy)) +
   geom_smooth()
 ```
 
-Puede usar la misma idea para especificar `datos` diferentes para cada capa.
+Puede usar la misma idea para especificar datos (`data`) diferentes para cada capa.
 Aquí, usamos puntos rojos y círculos abiertos para resaltar los autos de dos plazas.
 El argumento de datos locales en `geom_point()` anula el argumento de datos globales en `ggplot()` solo para esa capa.
 
@@ -660,8 +660,8 @@ ggplot(mpg, aes(x = displ, y = hwy)) +
 ## Transformaciones estadísticas
 
 Considere un gráfico de barras básico, dibujado con `geom_bar()` o `geom_col()`.
-El siguiente gráfico muestra el número total de diamantes en el conjunto de datos de `diamonds`, agrupados por corte `curt`.
-El conjunto de datos de `diamond` está en el paquete ggplot2 y contiene información sobre \~54 000 diamantes, incluido el precio `price`, el quilate `carat`, el `color`, la claridad `clarity` y el corte `cut` de cada diamante.
+El siguiente gráfico muestra el número total de diamantes en el conjunto de datos de `diamonds`, agrupados por corte `cut`.
+El conjunto de datos de `diamonds` está en el paquete ggplot2 y contiene información sobre \~54 000 diamantes, incluido el precio `price`, el quilate `carat`, el `color`, la claridad `clarity` y el corte `cut` de cada diamante.
 El gráfico muestra que hay más diamantes disponibles con cortes de alta calidad que con cortes de baja calidad.
 
 ```{r}
@@ -674,8 +674,8 @@ ggplot(diamonds, aes(x = cut)) +
   geom_bar()
 ```
 
-En el eje x, el gráfico muestra `cut`, una variable de `diamond`.
-En el eje y, muestra el conteo, ¡pero el conteo no es una variable en `diamond`!
+En el eje x, el gráfico muestra `cut`, una variable de `diamonds`.
+En el eje y, muestra el conteo, ¡pero el conteo no es una variable en `diamonds`!
 ¿De dónde viene el conteo?
 Muchos gráficos, como diagramas de dispersión, trazan los valores sin procesar de su conjunto de datos.
 Otros gráficos, como gráficos de barras, calculan nuevos valores para trazar:
@@ -858,7 +858,7 @@ Si no desea un gráfico de barras apiladas, puede usar una de las otras tres opc
     #|   automóviles, donde cada barra se llena con colores para las 
     #|   clases de automóviles.
     #|   Las alturas de los segmentos coloreados representan la 
-    #|   cantidad de autos en cada clase en un nivle de tipo de 
+    #|   cantidad de autos en cada clase en un nivel de tipo de 
     #|   conducción. Sin embargo, los segmentos se superponen. En el 
     #|   primer gráfico las barras se rellenan con colores 
     #|   transparentes y en el segundo gráfico solo se delinean 
@@ -927,7 +927,7 @@ ggplot(mpg, aes(x = displ, y = hwy)) +
 Los valores subyacentes de `hwy` y `displ` se redondean para que los puntos aparezcan en una cuadrícula y muchos puntos se superpongan entre sí.
 Este problema se conoce como **overplotting**.
 Este arreglo hace que sea difícil ver la distribución de los datos.
-¿Los puntos de datos están repartidos por igual a lo largo del gráfico, o hay una combinación especial de 'hwy' y 'displ' que contiene 109 valores?
+¿Los puntos de datos están repartidos por igual a lo largo del gráfico, o hay una combinación especial de `hwy` y `displ` que contiene 109 valores?
 
 Puede evitar esta cuadrícula configurando el ajuste de posición en "jitter".
 `position = "jitter"` agrega una pequeña cantidad de ruido aleatorio a cada punto.
@@ -985,9 +985,9 @@ Los sistemas de coordenadas son probablemente la parte más complicada de ggplot
 El sistema de coordenadas predeterminado es el sistema de coordenadas cartesianas en el que las posiciones x e y actúan de forma independiente para determinar la ubicación de cada punto.
 Hay otros dos sistemas de coordenadas que ocasionalmente son útiles.
 
--   `coord_quickmap()` establece la relación de aspecto correctamente para los mapas gegráficos.
+-   `coord_quickmap()` establece la relación de aspecto correctamente para los mapas geográficos.
     Esto es muy importante si está trazando datos espaciales con ggplot2.
-    No tenemos el espacio para discutir mapas en este libro, pero puede obtener más información en el \[capítulo de mapas\] (https://ggplot2-book.org/maps.html) de *ggplot2: Gráficos elegantes para el análisis de datos* .
+    No tenemos el espacio para discutir mapas en este libro, pero puede obtener más información en el [capítulo de mapas](https://ggplot2-book.org/maps.html) de *ggplot2: Gráficos elegantes para el análisis de datos*.
 
     ```{r}
     #| layout-ncol: 2
@@ -1109,6 +1109,6 @@ Si desea obtener más información sobre los fundamentos teóricos de ggplot2, p
 En este capítulo, aprendió sobre la gramática en capas de los gráficos, comenzando con la estética y las geometrías para construir un gráfico simple, facetas para dividir el gráfico en subconjuntos, estadísticas para comprender cómo se calculan los geoms, ajustes de posición para controlar los detalles finos de la posición cuando los geoms podrían de lo contrario superponerse y los sistemas de coordenadas le permiten cambiar fundamentalmente lo que significan `x` e `y`.
 Una capa que aún no hemos abordado es el tema, que presentaremos en @sec-themes.
 
-Dos recursos muy útiles para obtener una descripción general de la funcionalidad completa de ggplot2 son la hoja de trucos de ggplot2 (que puede encontrar en <https://posit.co/resources/cheatsheets>) y el sitio web del paquete ggplot2 ([https://ggplot2. tidyverse.org](https://ggplot2.tidyverse.org/)).
+Dos recursos muy útiles para obtener una descripción general de la funcionalidad completa de ggplot2 son la hoja de trucos de ggplot2 (que puede encontrar en <https://posit.co/resources/cheatsheets>) y el sitio web del paquete ggplot2 ([https://ggplot2.tidyverse.org](https://ggplot2.tidyverse.org/)).
 
 Una lección importante que debe aprender de este capítulo es que cuando sienta la necesidad de un geom que ggplot2 no proporciona, siempre es una buena idea investigar si alguien más ya resolvió su problema creando un paquete de extensión ggplot2 que ofrece esa geom.

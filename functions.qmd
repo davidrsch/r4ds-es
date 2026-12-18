@@ -103,7 +103,7 @@ Para convertir esto en una función necesitas tres cosas:
     Los argumentos son cosas que varían según las llamadas y nuestro análisis anterior nos dice que solo tenemos uno.
     Lo llamaremos `x` porque este es el nombre convencional para un vector numérico.
 
-3.  El cuerpo\*\*.
+3.  El **cuerpo**.
     El cuerpo es el código que se repite en todas las llamadas.
 
 Luego creas una función siguiendo la plantilla:
@@ -303,7 +303,7 @@ Una vez que comience a escribir funciones, hay dos accesos directos de RStudio q
 
 1.  Practique convertir los siguientes fragmentos de código en funciones.
     Piensa en lo que hace cada función.
-    ¿Como lo llamarias?
+    ¿Cómo la llamarías?
     ¿Cuántos argumentos necesita?
 
     ```{r}
@@ -390,12 +390,12 @@ df |> grouped_mean(group, x)
 df |> grouped_mean(group, y)
 ```
 
-Independientemente de cómo llamemos a `grouped_mean()`, siempre hace `df |> group_by(group_var) |> resume(mean(mean_var))`, en lugar de `df |> group_by(group) |> resume(mean(x) )` o `df |> group_by(group) |> resume(mean(y))`.
+Independientemente de cómo llamemos a `grouped_mean()`, siempre hace `df |> group_by(group_var) |> summarize(mean(mean_var))`, en lugar de `df |> group_by(group) |> summarize(mean(x))` o `df |> group_by(group) |> summarize(mean(y))`.
 Este es un problema de direccionamiento indirecto, y surge porque dplyr usa **evaluación ordenada** para permitirle referirse a los nombres de las variables dentro de su marco de datos sin ningún tratamiento especial.
 
 La evaluación ordenada es excelente el 95% de las veces porque hace que sus análisis de datos sean muy concisos, ya que nunca tiene que decir de qué marco de datos proviene una variable; es obvio por el contexto.
 La desventaja de la evaluación ordenada surge cuando queremos envolver el código tidyverse repetido en una función.
-Aquí necesitamos alguna forma de decirle a `group_mean()` y `summarize()` que no traten `group_var` y `mean_var` como el nombre de las variables, sino que busquen dentro de ellas la variable que realmente queremos usar.
+Aquí necesitamos alguna forma de decirle a `group_by()` y `summarize()` que no traten `group_var` y `mean_var` como el nombre de las variables, sino que busquen dentro de ellas la variable que realmente queremos usar.
 
 La evaluación ordenada incluye una solución a este problema llamada **abrazar** 🤗.
 Abrazar una variable significa envolverla entre llaves para que (por ejemplo) `var` se convierta en `{{{ var }}}`.
@@ -555,7 +555,7 @@ flights |>
 ```
 
 Otro uso conveniente de `pick()` es hacer una tabla de cuentas en 2D.
-Aquí contamos usando todas las variables en las `filas` y `columnas`, luego usamos `pivot_wider()` para reorganizar los conteos en una cuadrícula:
+Aquí contamos usando todas las variables en las filas (`rows`) y columnas (`cols`), luego usamos `pivot_wider()` para reorganizar los conteos en una cuadrícula:
 
 ```{r}
 # https://twitter.com/pollicipes/status/1571606508944719876

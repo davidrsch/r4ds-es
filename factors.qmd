@@ -402,7 +402,7 @@ Lea la documentación para conocer `fct_lump_min()` y `fct_lump_prop()`, que son
 
 1.  ¿Cómo han cambiado con el tiempo las proporciones de personas que se identifican como demócratas, republicanas e independientes?
 
-2.  ¿Cómo podría colapsar 'rincome' en un pequeño conjunto de categorías?
+2.  ¿Cómo podría colapsar `rincome` en un pequeño conjunto de categorías?
 
 3.  Observe que hay 9 grupos (excluyendo otros) en el ejemplo `fct_lump` anterior.
     ¿Por qué no 10? (Sugerencia: escriba `?fct_lump` y encuentre que el valor predeterminado para el argumento `other_level` es "Other".)

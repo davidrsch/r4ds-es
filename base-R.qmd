@@ -236,7 +236,7 @@ tb <- tibble(
   y = c(10, 4, 1, 21)
 )
 
-# por posiciónn
+# por posición
 tb[[1]]
 
 # por nombre
@@ -442,7 +442,7 @@ for (element in vector) {
 ```
 
 El uso más directo de los bucles `for` es lograr el mismo efecto que `walk()`: llamar a alguna función con un efecto secundario en cada elemento de una lista.
-Por ejemplo, en @sec-save-database en lugar de caminar:
+Por ejemplo, en @sec-save-database, en lugar de usar `walk()`:
 
 ```{r}
 #| eval: false
@@ -508,7 +508,7 @@ Esta es la fuente del bulo persistente de que los bucles `for` son lentos: no lo
 
 ## Gráficas
 
-Muchos usuarios de R que no usan tidyverse igualmente prefieren ggplot2 para gráficar debido a características útiles como valores predeterminados sensibles, leyendas automáticas y una apariencia moderna.
+Muchos usuarios de R que no usan tidyverse igualmente prefieren ggplot2 para graficar debido a características útiles como valores predeterminados sensibles, leyendas automáticas y una apariencia moderna.
 Sin embargo, las funciones gráficas base R aún pueden ser útiles porque son muy concisas; se necesita escribir muy poco para hacer un gráfico exploratorio básico.
 
 Hay dos tipos principales de gráficos base que verá en la naturaleza: diagramas de dispersión e histogramas, producidos con `plot()` y `hist()` respectivamente.

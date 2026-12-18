@@ -117,9 +117,9 @@ stocks <- tibble(
 
 Este conjunto de datos tiene dos observaciones faltantes:
 
--   Falta explícitamente el `precio` en el cuarto trimestre de 2020, porque su valor es `NA`.
+-   Falta explícitamente el precio (`price`) en el cuarto trimestre de 2020, porque su valor es `NA`.
 
--   El 'precio' para el primer trimestre de 2021 falta implícitamente, porque simplemente no aparece en el conjunto de datos.
+-   El precio (`price`) para el primer trimestre de 2021 falta implícitamente, porque simplemente no aparece en el conjunto de datos.
 
 Una forma de pensar en la diferencia es con este koan de estilo zen:
 
@@ -299,7 +299,7 @@ El principal inconveniente de este enfoque es que obtienes un `NA` para el conte
 ## Resumen
 
 ¡Los valores perdidos son raros!
-A veces se registran como un 'NA' explícito, pero otras veces solo se notan por su ausencia.
+A veces se registran como un `NA` explícito, pero otras veces solo se notan por su ausencia.
 Este capítulo le ha brindado algunas herramientas para trabajar con valores perdidos explícitos, herramientas para descubrir valores perdidos implícitos y discutido algunas de las formas en que lo implícito puede volverse explícito y viceversa.
 
 En el siguiente capítulo, abordamos el último capítulo de esta parte del libro: las uniones.

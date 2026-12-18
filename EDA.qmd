@@ -213,7 +213,7 @@ options(old)
 La variable `y` mide una de las tres dimensiones de estos diamantes, en mm.
 Sabemos que los diamantes no pueden tener un ancho de 0 mm, por lo que estos valores deben ser incorrectos.
 Al hacer EDA, hemos descubierto datos faltantes que estaban codificados como 0, que nunca hubiéramos encontrado simplemente buscando `NA`s.
-En el futuro, podríamos optar por volver a codificar estos valores como "NA" para evitar cálculos engañosos.
+En el futuro, podríamos optar por volver a codificar estos valores como `NA` para evitar cálculos engañosos.
 También podemos sospechar que las medidas de 32 mm y 59 mm son inverosímiles: esos diamantes miden más de una pulgada de largo, ¡pero no cuestan cientos de miles de dólares!
 
 Es una buena práctica repetir su análisis con y sin los valores atípicos.
@@ -223,7 +223,7 @@ Deberá averiguar qué los causó (por ejemplo, un error de ingreso de datos) y 
 
 ### Ejercicios
 
-1.  Explore la distribución de cada una de las variables `x`, `y` y `z` en `diamantes`.
+1.  Explore la distribución de cada una de las variables `x`, `y` y `z` en `diamonds`.
     ¿Qué aprendes?
     Piensa en un diamante y en cómo podrías decidir qué dimensión es la longitud, el ancho y la profundidad.
 
@@ -296,7 +296,7 @@ Puede hacer esto creando una nueva variable, usando `is.na()` para verificar si 
 
 ```{r}
 #| fig-alt: >
-#|   Un polígono de frecuencia de horas de salida programadas de vuelos. Dos lineas
+#|   Un polígono de frecuencia de horas de salida programadas de vuelos. Dos líneas
 #|   representan vuelos cancelados y no cancelados. Los rangos del eje x
 #|   van de 0 a 25 minutos y el eje y va de 0 a 10000. El número de
 #|   los vuelos no cancelados son muy superiores a los cancelados.
@@ -340,7 +340,7 @@ Por ejemplo, exploremos cómo varía el precio de un diamante con su calidad (me
 ```{r}
 #| fig-alt: >
 #|   Un polígono de frecuencia de precios de diamantes donde cada corte de quilate (Regular,
-#|   Bueno, Muy bueno, Premium e Ideal) se representa con una linea de color
+#|   Bueno, Muy bueno, Premium e Ideal) se representa con una línea de color
 #|   diferente. El eje x va de 0 a 30000 y el eje y va de 0 a
 #|   5000. Las líneas se superponen mucho, lo que sugiere una frecuencia similar
 #|   en las distribuciones de precios de diamantes. Una característica notable es que
@@ -517,7 +517,7 @@ Para gráficas más grandes, es posible que desee probar el paquete heatmaply, q
     ¿Qué hace que la trama sea difícil de leer?
     ¿Cómo podrías mejorarlo?
 
-### Dos variables numericas
+### Dos variables numéricas
 
 Ya has visto una excelente forma de visualizar la covariación entre dos variables numéricas: dibujar un diagrama de dispersión con `geom_point()`.
 Puede ver la covariación como un patrón en los puntos.
@@ -605,7 +605,7 @@ Una forma de demostrarlo es hacer que el ancho del diagrama de caja sea proporci
     ¿Qué debe tener en cuenta al usar `cut_width()` frente a `cut_number()`?
     ¿Cómo impacta eso en una visualización de la distribución 2d de quilate `carat` y precio `price`?
 
-2.  Visualice la distribución de `quilates`, dividida por `precio`.
+2.  Visualice la distribución de `carat`, dividida por `price`.
 
 3.  ¿Cómo se compara la distribución de precios de los diamantes muy grandes con la de los diamantes pequeños?
     ¿Es como esperabas o te sorprende?

@@ -256,7 +256,7 @@ Quarto ofrece aún más formatos de salida:
 
 -   Puede escribir artículos de revistas usando Plantillas de revistas en cuarto: <https://quarto.org/docs/journals/templates.html>.
 
--   Puede exportar documentos Quarto a Jupyter Notebooks con `formato: ipynb`: <https://quarto.org/docs/reference/formats/ipynb.html>.
+-   Puede exportar documentos Quarto a Jupyter Notebooks con `format: ipynb`: <https://quarto.org/docs/reference/formats/ipynb.html>.
 
 Vea <https://quarto.org/docs/output-formats/all-formats.html> para una lista de incluso más formatos.
 
