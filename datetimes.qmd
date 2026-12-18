@@ -51,7 +51,7 @@ Hay tres tipos de datos de fecha/hora que se refieren a un instante en el tiempo
     Tibbles imprime esto como `<date>`.
 
 -   Una **hora** en un d'ia.
-    Tibbles impreme esto como `<time>`.
+    Los tibbles imprimen esto como `<time>`.
 
 -   Una **fecha-hora** es una fecha más una hora: identifica de manera única un instante en el tiempo (generalmente al segundo más cercano).
     Tibbles imprime esto como `<dttm>`.
@@ -104,13 +104,13 @@ La tabla @tbl-date-formats enumera todas las opciones.
 
 | Type  | Code  | Meaning                               | Example         |
 |-------|-------|---------------------------------------|-----------------|
-| Año   | `%Y`  | año de 4 digitos                      | 2021            |
-|       | `%y`  | año de 2 digitos                      | 21              |
+| Año   | `%Y`  | año de 4 dígitos                      | 2021            |
+|       | `%y`  | año de 2 dígitos                      | 21              |
 | Mes   | `%m`  | Número                                | 2               |
 |       | `%b`  | Nombre abreviado                      | Feb             |
 |       | `%B`  | Nombre completo                       | February        |
-| Día   | `%d`  | Uno o dos digitos                     | 2               |
-|       | `%e`  | Dos digitos                           | 02              |
+| Día   | `%d`  | Uno o dos dígitos                     | 2               |
+|       | `%e`  | Dos dígitos                           | 02              |
 | Hora  | `%H`  | Horas en 24-horas                     | 13              |
 |       | `%I`  | Horas en 12-horas                     | 1               |
 |       | `%p`  | AM/PM                                 | pm              |
@@ -119,8 +119,8 @@ La tabla @tbl-date-formats enumera todas las opciones.
 |       | `%OS` | Segundos con componente decimal       | 45.35           |
 |       | `%Z`  | Nombre de la zona horaria             | America/Chicago |
 |       | `%z`  | Desplazamiento de UTC                 | +0800           |
-| Otros | `%.`  | Evitar un no digito                   | :               |
-|       | `%*`  | Evitar cualquier número de no digitos |                 |
+| Otros | `%.`  | Evitar un no dígito                   | :               |
+|       | `%*`  | Evitar cualquier número de no dígitos |                 |
 
 : Todos los formatos de fecha entendidos por readr {#tbl-date-formats}
 
@@ -587,11 +587,7 @@ one_am
 one_am + ddays(1)
 ```
 
-¿Por qué un día después de la 1 a.
-m.
-es el 8 de marzo y a las 2 a.
-m.
-el 9 de marzo?
+¿Por qué un día después de la 1 a. m. del 8 de marzo son las 2 a. m. del 9 de marzo?
 Si observa detenidamente la fecha, también puede notar que las zonas horarias han cambiado.
 El 8 de marzo solo tiene 23 horas porque es cuando comienza el horario de verano, por lo que si agregamos un día completo en segundos, terminamos con una hora diferente.
 
@@ -644,7 +640,7 @@ flights_dt |>
 
 Estos son vuelos nocturnos.
 Utilizamos la misma información de fecha tanto para la hora de salida como para la de llegada, pero estos vuelos llegaron al día siguiente.
-Podemos arreglar esto agregando `días (1)` a la hora de llegada de cada vuelo nocturno.
+Podemos arreglar esto agregando `days(1)` a la hora de llegada de cada vuelo nocturno.
 
 ```{r}
 flights_dt <- flights_dt |> 
@@ -665,7 +661,7 @@ flights_dt |>
 ### Intervalos {#sec-intervals}
 
 ¿Qué devuelve `dyears(1) / ddays(365)`?
-No es exactamente uno, porque `dyear()` se define como el número de segundos por año promedio, que son 365,25 días.
+No es exactamente uno, porque `dyears()` se define como el número de segundos por año promedio, que son 365,25 días.
 
 ¿Qué devuelve `years(1) / days(1)`?
 Bueno, si el año fue 2015, debería devolver 365, pero si fue 2016, ¡debería devolver 366!

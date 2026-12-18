@@ -107,7 +107,7 @@ str_view(tricky)
 ```
 
 ¡Eso es un montón de barras invertidas!
-(Esto a veces se llama \[síndrome del palillo inclinado\] (https://en.wikipedia.org/wiki/Leaning_toothpick_syndrome).) Para eliminar el escape, puede usar una **cadena de caracteres sin procesar**[^strings-2]:
+(Esto a veces se llama [síndrome del palillo inclinado](https://en.wikipedia.org/wiki/Leaning_toothpick_syndrome).) Para eliminar el escape, puede usar una **cadena de caracteres sin procesar**[^strings-2]:
 
 [^strings-2]: Disponible en R 4.0.0 y superior.
 
@@ -124,7 +124,7 @@ Pero si su cadena contiene `)"`, puede usar `r"[]"` o `r"{}"`, y si eso aún no 
 
 Además de `"`, `'` y `\`, hay otros caracteres especiales que pueden ser útiles.
 Los más comunes son `\n`, una nueva línea y `\t`, tabulador. A veces también verá cadenas que contienen escapes Unicode que comienzan con `\u` o `\U`.
-Esta es una forma de escribir caracteres no ingleses que funcionan en todos los sistemas. Puede ver la lista completa de otros caracteres especiales en `?Quote`.
+Esta es una forma de escribir caracteres no ingleses que funcionan en todos los sistemas. Puede ver la lista completa de otros caracteres especiales en `?Quotes`.
 
 ```{r}
 x <- c("one\ntwo", "one\ttwo", "\u00b5", "\U0001f604")
@@ -277,8 +277,10 @@ En esta sección, aprenderá a utilizar cuatro funciones tidyr para extraerlas:
 -   `df |> separate_wider_position(col, widths)`
 
 Si miras de cerca, puedes ver que hay un patrón común aquí: `separate_`, luego `longer` o `wider`, luego `_`, luego por `delim` o `position`.
-Eso es porque estas cuatro funciones se componen de dos primitivas más simples: - Al igual que con `pivot_longer()` y `pivot_wider()`, las funciones `_longer` hacen que el data frame de entrada sea más largo al crear nuevas filas y las funciones `_wider` hacen que el data frame de entrada sea más ancho al generar nuevas columnas.
-- `delim` divide una cadena con un delimitador como `", "` o `" "`; `position` se divide en anchos específicos, como `c(3, 5, 2)`.
+Eso es porque estas cuatro funciones se componen de dos primitivas más simples:
+
+-   Al igual que con `pivot_longer()` y `pivot_wider()`, las funciones `_longer` hacen que el data frame de entrada sea más largo al crear nuevas filas y las funciones `_wider` hacen que el data frame de entrada sea más ancho al generar nuevas columnas.
+-   `delim` divide una cadena con un delimitador como `", "` o `" "`; `position` se divide en anchos específicos, como `c(3, 5, 2)`.
 
 Volveremos al último miembro de esta familia, `separate_wider_regex()`, en @sec-regular-expressions.
 Es la más flexible de las funciones `wider`, pero necesita saber algo acerca de las expresiones regulares antes de poder usarla.
@@ -393,7 +395,7 @@ debug |> filter(!a_ok)
 A veces, mirar esta información de depuración revelará un problema con su estrategia de delimitación o sugerirá que necesita hacer más preprocesamiento antes de separarse.
 En ese caso, solucione el problema aguas arriba y asegúrese de eliminar `too_few = "debug"` para asegurarse de que los nuevos problemas se conviertan en errores.
 
-En otros casos, es posible que desee completar las piezas que faltan con "NA" y seguir adelante.
+En otros casos, es posible que desee completar las piezas que faltan con `NA` y seguir adelante.
 Ese es el trabajo de `too_few = "align_start"` y `too_few = "align_end"` que le permiten controlar dónde deben ir los `NA`:
 
 ```{r}
@@ -626,7 +628,7 @@ Si aún no conoce el código de su idioma, [Wikipedia](https://en.wikipedia.org/
 Las funciones de cadena base R utilizan automáticamente la configuración regional establecida por su sistema operativo.
 Esto significa que las funciones base de cadena R hacen lo que espera para su idioma, pero su código podría funcionar de manera diferente si lo comparte con alguien que vive en un país diferente.
 Para evitar este problema, stringr utiliza por defecto las reglas en inglés utilizando la configuración regional "en" y requiere que especifique el argumento `locale` para anularlo.
-Afortunadamente, hay dos conjuntos de funciones donde la configuración regional realmente importa: cambio de mayúsculas y minúsculas y clasificación.
+Afortunadamente, solo hay dos conjuntos de funciones donde la configuración regional realmente importa: cambio de mayúsculas y minúsculas y clasificación.
 
 Las reglas para cambiar entre mayúsculas y minúsculas difieren entre idiomas.
 Por ejemplo, el turco tiene dos i: con y sin punto.

@@ -451,7 +451,7 @@ df |>
 ### Compensaciones
 
 `dplyr::lead()` y `dplyr::lag()` le permiten referirse a los valores justo antes o justo después del valor "actual".
-Devuelven un vector de la misma longitud que la entrada, rellenado con NA al principio o al final:
+Devuelven un vector de la misma longitud que la entrada, rellenado con `NA` al principio o al final:
 
 ```{r}
 x <- c(2, 5, 11, 11, 19, 35)
@@ -636,7 +636,7 @@ A veces, no está tan interesado en dónde se encuentra la mayor parte de los da
 Dos resúmenes de uso común son la desviación estándar, `sd(x)`, y el rango intercuartílico, `IQR()`.
 No explicaremos `sd()` aquí porque probablemente ya estés familiarizado con él, pero `IQR()` podría ser nuevo --- es `quantile(x, 0.75) - quantile(x, 0.25)` y le da el rango que contiene el 50% medio de los datos.
 
-Podemos usar esto para revelar una pequeña rareza en los datos de `vuelos`.
+Podemos usar esto para revelar una pequeña rareza en los datos de `flights`.
 Es de esperar que la dispersión de la distancia entre el origen y el destino sea cero, ya que los aeropuertos siempre están en el mismo lugar.
 Pero el siguiente código hace que parezca que un aeropuerto, [EGE](https://en.wikipedia.org/wiki/Eagle_County_Regional_Airport), podría haberse mudado.
 
@@ -677,7 +677,7 @@ Esto sugiere que es poco probable que la media sea un buen resumen y que preferi
 #|   donde hemos descartado retrasos superiores a dos horas, podemos
 #|   ver que el pico se produce ligeramente por debajo de cero (es decir, la mayoría de los vuelos
 #|   salen un par de minutos antes), pero todavía hay una pendiente muy empinada
-#|   que decaee después de eso.
+#|   que decae después de eso.
 #| fig-asp: 0.5
 
 library(patchwork)
@@ -716,7 +716,7 @@ Finalmente, no olvide lo que aprendió en @sec-sample-size: siempre que cree res
 
 ### Posiciones
 
-Hay un último tipo de resumen que es útil para los vectores numéricos, pero también funciona con cualquier otro tipo de valor: extraer un valor en una posición específica: `primero(x)`, `último(x)` y `nth(x, n)`.
+Hay un último tipo de resumen que es útil para los vectores numéricos, pero también funciona con cualquier otro tipo de valor: extraer un valor en una posición específica: `first(x)`, `last(x)` y `nth(x, n)`.
 
 Por ejemplo, podemos encontrar la primera, quinta y la última salida de cada día:
 
@@ -763,7 +763,7 @@ Por ejemplo:
     ¿Cuándo es útil `median()`?
     ¿Cuándo podría querer usar otra cosa?
     ¿Debe utilizar el retraso de llegada o el retraso de salida?
-    ¿Por qué querrías usar datos de `aviones`?
+    ¿Por qué querrías usar datos de `planes`?
 
 2.  ¿Qué destinos muestran la mayor variación en la velocidad del aire?
 

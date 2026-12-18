@@ -49,4 +49,4 @@ El objetivo de estos capítulos es enseñarle lo mínimo sobre programación que
 Una vez que haya dominado el material aquí, le recomendamos que continúe invirtiendo en sus habilidades de programación.
 Hemos escrito dos libros que pueden resultarle útiles.
 [*Hands on Programming with R*](https://rstudio-education.github.io/hopr/), de Garrett Grolemund, es una introducción a R como lenguaje de programación y es un excelente lugar para comenzar si R es su primer lenguaje de programación.
-[*Advanced R*](https://adv-r.hadley.nz/) por Hadley Wickham se sumerge en los detalles de el lenguaje de programación R; es un excelente lugar para comenzar si ya tiene experiencia en programación y un excelente próximo paso una vez que haya interiorizado las ideas de estos capítulos.
+[*Advanced R*](https://adv-r.hadley.nz/) por Hadley Wickham se sumerge en los detalles del lenguaje de programación R; es un excelente lugar para comenzar si ya tiene experiencia en programación y un excelente próximo paso una vez que haya interiorizado las ideas de estos capítulos.

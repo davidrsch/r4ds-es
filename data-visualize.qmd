@@ -64,7 +64,7 @@ Probablemente ya tenga una respuesta, pero intente que su respuesta sea precisa.
 ¿Lineal?
 ¿No lineal?
 ¿Varía la relación según la especie del pingüino?
-¿Qué tal por la isla donde vive el pinguino?
+¿Qué tal por la isla donde vive el pingüino?
 Vamos a crear visualizaciones que podamos usar para responder estas preguntas.
 
 ### El data frame `penguins`
@@ -253,7 +253,7 @@ ggplot(
   geom_point()
 ```
 
-Cuando una variable categórica se asigna a una estética, ggplot2 asignará automáticamente un valor único de la estética (aquí, un color único) a cada nivel único de la variable (cada una de las tres especies), un proceso conocido como **escalado** .
+Cuando una variable categórica se asigna a una estética, ggplot2 asignará automáticamente un valor único de la estética (aquí, un color único) a cada nivel único de la variable (cada una de las tres especies), un proceso conocido como **escalado**.
 ggplot2 también agregará una leyenda que explica qué valores corresponden a qué niveles.
 
 Ahora agreguemos una capa más: una curva suave que muestre la relación entre la masa corporal y la longitud de la aleta.
@@ -511,7 +511,7 @@ ggplot(penguins, aes(x = species)) +
   geom_bar()
 ```
 
-En gráficos de barras de variables categóricas con niveles no ordenados, como la "especies" de pingüinos anterior, a menudo es preferible reordenar las barras en función de sus frecuencias.
+En gráficos de barras de variables categóricas con niveles no ordenados, como la especie (`species`) de los pingüinos anterior, a menudo es preferible reordenar las barras en función de sus frecuencias.
 Hacerlo requiere transformar la variable en un factor (cómo R maneja los datos categóricos) y luego reordenar los niveles de ese factor.
 
 ```{r}
@@ -638,7 +638,7 @@ Como se muestra en @fig-eda-boxplot, cada diagrama de caja consta de:
 #|   Diagrama que muestra cómo se crea un diagrama de caja.
 #| fig-alt: >
 #|   Un diagrama que muestra cómo se crea un diagrama de caja siguiendo los pasos descritos
-#|   con anteriordad.
+#|   con anterioridad.
 
 knitr::include_graphics("images/EDA-boxplot.png")
 ```
@@ -650,7 +650,7 @@ Echemos un vistazo a la distribución de la masa corporal por especie usando `ge
 #| fig-alt: >
 #|   Diagramas de caja uno al lado del otro de distribuciones de masas corporales de pingüinos Adelie, 
 #|   Chinstrap y Gentoo. La distribución de las masas corporales 
-#|   de los pingüinos Adeile y Chinstrap parecen ser simétricas con
+#|   de los pingüinos Adelie y Chinstrap parecen ser simétricas con
 #|   medianas alrededor de 3750 gramos. La masa corporal media de los pingüinos Gentoo 
 #|   es mucho mayor, alrededor de 5000 gramos, y la distribución de la
 #|   las masas corporales de estos pingüinos parecen estar algo sesgadas a la derecha.
@@ -698,7 +698,7 @@ Tenga en cuenta la terminología que hemos utilizado aquí:
 ### Dos variables categóricas
 
 Podemos usar diagramas de barras apiladas para visualizar la relación entre dos variables categóricas.
-Por ejemplo, los siguientes dos diagramas de barras apiladas muestran la relación entre "isla" y "especies", o específicamente, visualizan la distribución de "especies" dentro de cada isla.
+Por ejemplo, los siguientes dos diagramas de barras apiladas muestran la relación entre `island` y `species`, o específicamente, visualizan la distribución de `species` dentro de cada isla.
 
 El primer gráfico muestra las frecuencias de cada especie de pingüinos en cada isla.
 El gráfico de frecuencias muestra que hay un número igual de Adelia en cada isla.
@@ -797,13 +797,13 @@ ggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g)) +
   facet_wrap(~island)
 ```
 
-Aprenderá sobre muchas otros geoms para visualizar distribuciones de variables y relaciones entre ellas en @sec-layers.
+Aprenderá sobre muchos otros geoms para visualizar distribuciones de variables y relaciones entre ellas en @sec-layers.
 
 ### Ejercicios
 
-1.  El marco de datos `mpg` que se incluye con el paquete `ggplot2`, contiene observaciones `r nrow(mpg)` recopiladas por la Agencia de Protección Ambiental de los EE.
+1.  El marco de datos `mpg` que se incluye con el paquete `ggplot2`, contiene `r nrow(mpg)` observaciones recopiladas por la Agencia de Protección Ambiental de los EE. UU. sobre `r mpg |> distinct(model) |> nrow()` modelos de automóviles.
     ¿Qué variables en `mpg` son categóricas?
-    ¿Qué variables son númericas?
+    ¿Qué variables son numéricas?
     (Sugerencia: escriba `?mpg` para leer la documentación del conjunto de datos).
     ¿Cómo puedes ver esta información cuando ejecutas `mpg`?
 

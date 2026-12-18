@@ -172,7 +172,7 @@ df_miss |>
   )
 ```
 
-Esto es un poco detallado, por lo que R viene con un atajo útil: para este tipo de función desechable, o **anónima**[^iteration-1], puede reemplazar `función` con `\(x)`[^iteration-2]:
+Esto es un poco detallado, por lo que R viene con un atajo útil: para este tipo de función desechable, o **anónima**[^iteration-1], puede reemplazar `function` con `\`[^iteration-2]:
 
 [^iteration-1]: Anónimo, porque nunca le dimos explícitamente un nombre con `<-`.
     Otro término que usan los programadores para esto es "función lambda".
@@ -404,7 +404,7 @@ Si es necesario, puede `pivot_wider()` para devolverlo a la forma original.
 
     2.  Calcular la media de cada columna en `mtcars`.
 
-    3.  Agrupar 'diamantes' por 'corte', 'claridad' y 'color' y luego contar el número de observaciones y calcular la media de cada columna numérica.
+    3.  Agrupar `diamonds` por `cut`, `clarity` y `color` y luego contar el número de observaciones y calcular la media de cada columna numérica.
 
 2.  ¿Qué pasa si usas una lista de funciones en `across()`, pero no las nombras?
     ¿Cómo se llama la salida?
@@ -771,7 +771,7 @@ Desafortunadamente, ahora vamos a dejar que lo averigües por tu cuenta, pero es
 ### Manejo de fallas
 
 A veces, la estructura de sus datos puede ser lo suficientemente salvaje como para que ni siquiera pueda leer todos los archivos con un solo comando.
-Y luego te encontrarás con una de las desventajas de map: tiene éxito o falla como un todo.
+Y luego te encontrarás con una de las desventajas de `map()`: tiene éxito o falla como un todo.
 `map()` leerá con éxito todos los archivos en un directorio o fallará con un error, leyendo cero archivos.
 Esto es molesto: ¿por qué una falla le impide acceder a todos los demás éxitos?
 
@@ -1012,7 +1012,7 @@ unlink(by_clarity$path)
 
 En este capítulo, ha visto cómo usar la iteración explícita para resolver tres problemas que surgen con frecuencia al hacer ciencia de datos: manipular múltiples columnas, leer múltiples archivos y guardar múltiples salidas.
 Pero, en general, la iteración es un superpoder: si conoce la técnica de iteración correcta, puede pasar fácilmente de solucionar un problema a solucionar todos los problemas.
-Una vez que haya dominado las técnicas de este capítulo, le recomendamos que aprenda más leyendo el [capítulo Funcionales](https://adv-r.hadley.nz/functions.html) de *Advanced R* y consultando el [sitio web de purrr](https://purrr.tidyverse.org).
+Una vez que haya dominado las técnicas de este capítulo, le recomendamos que aprenda más leyendo el [capítulo Funcionales](https://adv-r.hadley.nz/functionals.html) de *Advanced R* y consultando el [sitio web de purrr](https://purrr.tidyverse.org).
 
 Si sabe mucho sobre la iteración en otros lenguajes, se sorprenderá de que no hayamos discutido el bucle `for`.
 Esto se debe a que la orientación de R hacia el análisis de datos cambia la forma en que iteramos: en la mayoría de los casos, puede confiar en un idioma existente para hacer algo con cada columna o cada grupo.

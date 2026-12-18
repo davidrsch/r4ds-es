@@ -53,7 +53,7 @@ Este conjunto de datos contiene 41 389 465 filas que le indican cuántas veces c
 
 El siguiente código le dará una copia en caché de los datos.
 Los datos son un archivo CSV de 9 GB, por lo que llevará algún tiempo descargarlos.
-Recomiendo encarecidamente usar `curl::multidownload()` para obtener archivos muy grandes, ya que está diseñado exactamente para este propósito: le brinda una barra de progreso y puede reanudar la descarga si se interrumpe.
+Recomiendo encarecidamente usar `curl::multi_download()` para obtener archivos muy grandes, ya que está diseñado exactamente para este propósito: le brinda una barra de progreso y puede reanudar la descarga si se interrumpe.
 
 ```{r}
 #| eval: !expr "!file.exists('data/seattle-library-checkouts.csv')"

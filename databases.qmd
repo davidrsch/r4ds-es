@@ -65,7 +65,7 @@ Para conectarse a la base de datos desde R, utilizará un par de paquetes:
 -   También utilizará un paquete diseñado para el DBMS al que se está conectando.
     Este paquete traduce los comandos DBI genéricos a los específicos necesarios para un DBMS dado.
     Por lo general, hay un paquete para cada DBMS, p.
-    RPostgres para PostgresSQL y RMariaDB para MySQL.
+    RPostgres para PostgreSQL y RMariaDB para MySQL.
 
 Si no puede encontrar un paquete específico para su DBMS, generalmente puede usar el paquete odbc en su lugar.
 Esto usa el protocolo ODBC soportado por muchos DBMS.
@@ -162,7 +162,7 @@ as_tibble(dbGetQuery(con, sql))
 
 Si nunca ha visto SQL antes, ¡no se preocupe!
 En breve aprenderás más al respecto.
-Pero si lo lee detenidamente, puede adivinar que selecciona cinco columnas del conjunto de datos de diamantes y todas las filas donde el `precio` es mayor que 15,000.
+Pero si lo lee detenidamente, puede adivinar que selecciona cinco columnas del conjunto de datos de diamantes y todas las filas donde `price` es mayor que 15,000.
 
 ## dbplyr básico
 
@@ -210,7 +210,7 @@ big_diamonds_db
 Puede decir que este objeto representa una consulta de base de datos porque imprime el nombre de DBMS en la parte superior y, aunque le dice el número de columnas, normalmente no sabe el número de filas.
 Esto se debe a que encontrar el número total de filas generalmente requiere ejecutar la consulta completa, algo que estamos tratando de evitar.
 
-Puede ver el código SQL generado por la función dbplyr `show_query()`.
+Puede ver el código SQL generado por la función de dplyr `show_query()`.
 Si conoce dplyr, ¡esta es una excelente manera de aprender SQL!
 Escriba algo de código dplyr, obtenga dbplyr para traducirlo a SQL y luego intente averiguar cómo coinciden los dos idiomas.
 
@@ -442,7 +442,7 @@ En este caso, podría quitar los paréntesis y usar un operador especial que sea
 WHERE "dep_delay" IS NOT NULL
 ```
 
-Tenga en cuenta que si filtra, `filter()`, una variable que creó utilizando un resumen, dbplyr generará una cláusula 'HAVING', en lugar de una cláusula 'WHERE'.
+Tenga en cuenta que si filtra, `filter()`, una variable que creó utilizando un resumen, dbplyr generará una cláusula `HAVING`, en lugar de una cláusula `WHERE`.
 Esta es una de las idiosincrasias de SQL: `WHERE` se evalúa antes que `SELECT` y `GROUP BY`, por lo que SQL necesita otra cláusula que se evalúa después.
 
 ```{r}
@@ -647,7 +647,7 @@ flights |>
   )
 ```
 
-dbplyr también traduce funciones comunes de manipulación de cadenas y fecha y hora, sobre las que puede obtener información en `vignette("funcion-de-traduccion", package = "dbplyr")`.
+dbplyr también traduce funciones comunes de manipulación de cadenas y fecha y hora, sobre las que puede obtener información en `vignette("translation-function", package = "dbplyr")`.
 Las traducciones de dbplyr ciertamente no son perfectas, y hay muchas funciones de R que aún no están traducidas, pero dbplyr hace un trabajo sorprendentemente bueno al cubrir las funciones que usará la mayor parte del tiempo..
 
 ## Resumen

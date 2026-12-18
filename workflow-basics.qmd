@@ -86,7 +86,7 @@ Si describe cada paso en los comentarios y luego cambia el código, deberá reco
 
 Averiguar *por qué* se hizo algo es mucho más difícil, si no imposible.
 Por ejemplo, `geom_smooth()` tiene un argumento llamado `span`, que controla la suavidad de la curva, con valores más grandes produciendo una curva más suave.
-Supongamos que decide cambiar el valor de `span` de su valor predeterminado de 0,75 a 0,3: es fácil para un futuro lector entender *qué* está pasando, pero a menos que anote su pensamiento en un comentario, nadie entenderá *por qué* cambiaste el valor predeterminado.
+Supongamos que decide cambiar el valor de `span` de su valor predeterminado de 0,75 a 0,9: es fácil para un futuro lector entender *qué* está pasando, pero a menos que anote su pensamiento en un comentario, nadie entenderá *por qué* cambiaste el valor predeterminado.
 
 Para el código de análisis de datos, use comentarios para explicar su plan general de ataque y registre información importante a medida que la encuentre.
 No hay forma de volver a capturar este conocimiento desde el código mismo.

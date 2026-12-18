@@ -118,7 +118,7 @@ Sin embargo, hay algunas cosas que podríamos querer abordar en este conjunto de
     )
     ```
 
-2.  En la columna `favourite_food`, una de las observaciones es `N/A`, que significa "no disponible", pero actualmente no se reconoce como `NA` (tenga en cuenta el contraste entre este `N/A` y la edad de el cuarto estudiante de la lista).
+2.  En la columna `favourite_food`, una de las observaciones es `N/A`, que significa "no disponible", pero actualmente no se reconoce como `NA` (tenga en cuenta el contraste entre este `N/A` y la edad del cuarto estudiante de la lista).
     Puede especificar qué cadenas de caracteres deben reconocerse como `NA`s con el argumento `na`.
     De forma predeterminada, solo `""` (cadena vacía o, en el caso de leer desde una hoja de cálculo, una celda vacía o una celda con la fórmula `=NA()`) se reconoce como `NA`.
 
@@ -148,7 +148,7 @@ Sin embargo, hay algunas cosas que podríamos querer abordar en este conjunto de
 
     Sin embargo, esto tampoco produjo el resultado deseado.
     Al especificar que la edad, `age`, debe ser numérica, hemos convertido la única celda con la entrada no numérica (que tenía el valor `five`) en `NA`.
-    En este caso, deberíamos leer la edad como `"texto"` y luego hacer el cambio una vez que los datos estén cargados en R.
+    En este caso, deberíamos leer la edad como `"text"` y luego hacer el cambio una vez que los datos estén cargados en R.
 
     ```{r}
     students <- read_excel(
@@ -182,7 +182,7 @@ Tampoco debe tener miedo de hacer lo que hicimos aquí: cargue los datos, eche u
 
 Una característica importante que distingue a las hojas de cálculo de los archivos planos es la noción de hojas múltiples, llamadas hojas de trabajo.
 @fig-penguins-islands muestra una hoja de cálculo de Excel con varias hojas de trabajo.
-Los datos provienen del paquete **palmerpenguins**.
+Los datos provienen del paquete **palmerpenguins**, y puede descargar esta hoja de cálculo como un archivo de Excel desde <https://docs.google.com/spreadsheets/d/1aFu8lnD_g0yjF5O-K6SFgSEWiHPpgvFCF0NY9D6LXnY/>.
 Cada hoja de trabajo contiene información sobre pingüinos de una isla diferente donde se recopilaron datos.
 
 ```{r}
@@ -555,7 +555,8 @@ Este es el mismo conjunto de datos que en @fig-students-excel, excepto que está
 knitr::include_graphics("screenshots/import-googlesheets-students.png")
 ```
 
-El primer argumento de `read_sheet()` es la URL del archivo a leer, y devuelve un tibble:\<https://docs.google.com/spreadsheets/d/1V1nPp1tzOuutXFLb3G9Eyxi3qxeEhnOXUzL5_BcCQ0w\>.
+El primer argumento de `read_sheet()` es la URL del archivo a leer, y devuelve un tibble:\
+<https://docs.google.com/spreadsheets/d/1V1nPp1tzOuutXFLb3G9Eyxi3qxeEhnOXUzL5_BcCQ0w>.
 No es agradable trabajar con estas URL, por lo que a menudo querrá identificar una hoja por su ID.
 
 ```{r}
@@ -641,9 +642,9 @@ Para obtener más detalles de autenticación, recomendamos leer la documentació
     ¿Los marcos de datos resultantes en R son exactamente iguales?
     Si no, ¿en qué se diferencian?
 
-2.  Lea la encuesta titulada Google Sheet de <https://pos.it/r4ds-survey>, con `survey_id` como variable de carácter y `n_pets` como variable numérica.
+2.  Lea la hoja de Google titulada survey de <https://pos.it/r4ds-survey>, con `survey_id` como variable de carácter y `n_pets` como variable numérica.
 
-3.  Lea la lista de Google Sheet titulada de <https://pos.it/r4ds-roster>.
+3.  Lea la hoja de Google titulada roster de <https://pos.it/r4ds-roster>.
     El marco de datos resultante debe llamarse `roster` y debe tener el siguiente aspecto.
 
     ```{r}

@@ -51,7 +51,7 @@ table3
 ```
 
 Todas estas son representaciones de los mismos datos subyacentes, pero no son igualmente fáciles de usar.
-Uno de ellos, `table1`, será mucho más fácil de trabajar dentro del tidyverse porque está ordenada.
+Uno de ellos, `table1`, será mucho más fácil de trabajar dentro del tidyverse porque está **ordenada** (tidy).
 
 Hay tres reglas interrelacionadas que hacen que un conjunto de datos esté ordenado:
 
@@ -165,7 +165,7 @@ billboard
 En este conjunto de datos, cada observación es una canción.
 Las primeras tres columnas (`artist`, `track` y `date.entered`) son variables que describen la canción.
 Luego tenemos 76 columnas (`wk1`-`wk76`) que describen el rango de la canción en cada semana[^data-tidy-1].
-Aquí, los nombres de las columnas son una variable (la `semana`) y los valores de las celdas son otra (el `rango`).
+Aquí, los nombres de las columnas son una variable (la semana, `week`) y los valores de las celdas son otra (el rango, `rank`).
 
 [^data-tidy-1]: La canción se incluirá siempre que haya estado entre las 100 mejores en algún momento del año 2000, y se rastreará hasta 72 semanas después de su aparición.
 
@@ -192,7 +192,7 @@ Ahora dirijamos nuestra atención al marco de datos más largo resultante.
 ¿Qué sucede si una canción está en el top 100 durante menos de 76 semanas?
 Tome "Baby Don't Cry" de 2 Pac, por ejemplo.
 El resultado anterior sugiere que estuvo solo en el top 100 durante 7 semanas, y todas las semanas restantes se completan con valores faltantes.
-Estas NA no representan realmente observaciones desconocidas; están obligados a existir por la estructura del conjunto de datos [^data-tidy-2], por lo que podemos pedirle a `pivot_longer()` que se deshaga de ellos configurando `values_drop_na = TRUE`:
+Estos `NA` no representan realmente observaciones desconocidas; fueron obligados a existir por la estructura del conjunto de datos [^data-tidy-2], por lo que podemos pedirle a `pivot_longer()` que se deshaga de ellos configurando `values_drop_na = TRUE`:
 
 [^data-tidy-2]: Volveremos sobre esta idea en @sec-missing-values.
 
@@ -337,7 +337,7 @@ knitr::include_graphics("diagrams/tidy-data/cell-values.png", dpi = 270)
 ### Muchas variables en los nombres de las columnas
 
 Una situación más desafiante ocurre cuando tiene múltiples piezas de información abarrotadas en los nombres de las columnas y desea almacenarlas en nuevas variables separadas.
-Por ejemplo, tome el conjunto de datos `who2`, la fuente de `table1` y amigos que vió con anterioridad:
+Por ejemplo, tome el conjunto de datos `who2`, la fuente de `table1` y amigos que vio con anterioridad:
 
 ```{r}
 who2
@@ -348,7 +348,7 @@ Hay dos columnas que ya son variables y son fáciles de interpretar: `country` y
 Les siguen 56 columnas como `sp_m_014`, `ep_m_4554` y `rel_m_3544`.
 Si observa estas columnas durante el tiempo suficiente, notará que hay un patrón.
 Cada nombre de columna se compone de tres piezas separadas por `_`.
-La primera pieza, `sp`/`rel`/`ep`, describe el método utilizado para el diagnóstico, la segunda pieza, `m`/`f` es el `género` (codificado como una variable binaria en este conjunto de datos) , y la tercera pieza, `014`/`1524`/`2534`/`3544`/`4554`/`5564`/`65+` es el rango de `edad` (`014` representa 0-14, por ejemplo).
+La primera pieza, `sp`/`rel`/`ep`, describe el método utilizado para el diagnóstico, la segunda pieza, `m`/`f` es el género, `gender` (codificado como una variable binaria en este conjunto de datos), y la tercera pieza, `014`/`1524`/`2534`/`3544`/`4554`/`5564`/`65` es el rango de edad, `age` (`014` representa 0-14, por ejemplo).
 
 Entonces, en este caso, tenemos seis piezas de información registradas en `who2`: el país y el año (ya columnas); el método de diagnóstico, la categoría de género y la categoría de rango de edad (contenidas en los otros nombres de columna); y el recuento de pacientes en esa categoría (valores de celda).
 Para organizar estas seis piezas de información en seis columnas separadas, usamos `pivot_longer()` con un vector de nombres de columna para `names_to` e instructores para dividir los nombres de las variables originales en partes para `names_sep`, así como un nombre de columna para `values_to`:
@@ -539,7 +539,7 @@ En este caso, no todas las celdas de la salida tienen un valor correspondiente e
 Volveremos a esta idea de que `pivot_wider()` puede "hacer" valores faltantes en @sec-missing-values.
 
 También puede preguntarse qué sucede si hay varias filas en la entrada que corresponden a una celda en la salida.
-El siguiente ejemplo tiene dos filas que corresponden a el `id` "A" y a `measurement` "bp1":
+El siguiente ejemplo tiene dos filas que corresponden al `id` "A" y a `measurement` "bp1":
 
 ```{r}
 df <- tribble(
